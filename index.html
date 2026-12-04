@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>जैन मैरिज ब्यूरो — आजादपुरा, ललितपुर | वैवाहिक परिचय एवं मिलान पोर्टल</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-amber-50/50 text-slate-900 min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
+  <!-- Notification Toast Banner -->
+  <div id="toastBanner" class="fixed top-4 right-4 z-50 max-w-md hidden rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all no-print"></div>
+
+  <!-- Top Bureau Header -->
+  <header class="bg-white border-b border-amber-200/80 sticky top-0 z-30 shadow-xs no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          ॐ
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="headerBureauName" class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">जैन मैरिज ब्यूरो</h1>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">वैवाहिक पोर्टल</span>
+          </div>
+          <p id="headerBureauSub" class="text-xs text-slate-600">
+            पता: आजादपुरा, ललितपुर • फ़ोन / WhatsApp: 7307853098
+          </p>
+        </div>
+      </div>
+
+      <div id="sessionBar" class="hidden items-center gap-2.5 flex-wrap">
+        <span id="activeUserBadge" class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200"></span>
+        <button id="btnOpenGuidelinesHeader" type="button" onclick="openGuidelinesModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+          गोपनीयता व नियम
+        </button>
+        <button id="btnLogout" type="button" onclick="logoutUser()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">
+          लॉगआउट
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Login View -->
+    <section id="loginView" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Info & Guidelines Card -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-amber-200/80 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
+            <span>जैन समाज • सुरक्षित परिचय एवं मिलान</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            जैन मैरिज ब्यूरो — सदस्य व संचालक पोर्टल
+          </h2>
+          <p id="loginTagline" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            पंथ, उपजाति व गोत्र मिलान के साथ सुरक्षित वैवाहिक खोज। सदस्य अपनी आईडी-पासवर्ड से रिश्ते देखें और संचालक (Admin) CSV, Google Sheets या Apps Script JSON से डेटा प्रबंधित करें।
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200/70 p-3.5">
+              <div class="text-xs font-semibold text-amber-900">ब्यूरो का पता</div>
+              <div id="cardBureauAddress" class="text-sm font-bold text-slate-900 mt-1">आजादपुरा, ललितपुर</div>
+            </div>
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200/70 p-3.5">
+              <div class="text-xs font-semibold text-amber-900">संपर्क / WhatsApp</div>
+              <div id="cardBureauPhone" class="text-sm font-bold text-slate-900 mt-1">7307853098</div>
+            </div>
+            <div class="rounded-xl bg-amber-50/80 border border-amber-200/70 p-3.5">
+              <div class="text-xs font-semibold text-amber-900">डेटा स्टोरेज</div>
+              <div class="text-sm font-bold text-slate-900 mt-1">ब्राउज़र + Sheet/CSV</div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-500">
+              समान गोत्र वर्जित फ़िल्टर, रुचि (Interest) स्वीकृति, WhatsApp समरी व प्रिंट/PDF बायोडाटा उपलब्ध।
+            </div>
+            <button type="button" onclick="openGuidelinesModal()" class="text-xs sm:text-sm font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-4 cursor-pointer">
+              गोपनीयता नीति व ब्यूरो नियम पढ़ें →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Dual Login Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-amber-200/80 p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="flex rounded-xl bg-slate-100 p-1">
+            <button id="tabMemberLogin" type="button" onclick="setLoginRoleTab('member')" class="w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+              सदस्य लॉगिन (Member)
+            </button>
+            <button id="tabAdminLogin" type="button" onclick="setLoginRoleTab('admin')" class="w-1/2 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              संचालक लॉगिन (Admin)
+            </button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label id="loginIdLabel" for="loginIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                सदस्य आईडी (Member ID)
+              </label>
+              <input id="loginIdInput" type="text" required placeholder="उदा. MEM101" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+            </div>
+
+            <div>
+              <label for="loginPasswordInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                पासवर्ड (Password)
+              </label>
+              <input id="loginPasswordInput" type="password" required placeholder="पासवर्ड दर्ज करें" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+            </div>
+
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+              पोर्टल में प्रवेश करें
+            </button>
+          </form>
+
+          <!-- 1-Click Demo Credentials Helper -->
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-slate-700">त्वरित डेमो लॉगिन (1-Click):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="fillDemoLogin('member')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:bg-amber-50 hover:border-amber-400 text-slate-800 text-left transition cursor-pointer">
+                सदस्य डेमो
+                <span class="block text-[11px] font-normal text-slate-500">MEM101 / jain123</span>
+              </button>
+              <button type="button" onclick="fillDemoLogin('admin')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 hover:bg-amber-50 hover:border-amber-400 text-slate-800 text-left transition cursor-pointer">
+                संचालक डेमो
+                <span class="block text-[11px] font-normal text-slate-500">ADMIN / admin123</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Workspace View -->
+    <section id="workspaceView" class="hidden space-y-6">
+      <!-- Top Summary KPIs & WhatsApp Batch Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 no-print">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+          <div class="text-xs font-medium text-slate-500">कुल उपलब्ध प्रोफ़ाइल</div>
+          <div id="kpiTotalProfiles" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+          <div class="text-xs font-medium text-slate-500">फ़िल्टर परिणाम</div>
+          <div id="kpiFilteredProfiles" class="text-2xl font-bold text-amber-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+          <div class="text-xs font-medium text-slate-500">चयनित (WhatsApp सूची)</div>
+          <div id="kpiSelectedProfiles" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs">
+          <div class="text-xs font-medium text-slate-500">रुचि अनुरोध (Interests)</div>
+          <div id="kpiInterestsCount" class="text-2xl font-bold text-indigo-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Selected Profiles WhatsApp Summary Action Bar -->
+      <div id="selectedBatchBar" class="hidden bg-emerald-950 text-white rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="text-sm">
+          <span class="font-bold text-emerald-300" id="selectedBatchCountText">0 प्रोफ़ाइल चुनी गई हैं</span>
+          <span class="text-emerald-100/90 ml-2">बिना व्यक्तिगत मोबाइल नंबर लीक किए व्यवस्थित WhatsApp समरी तैयार करें।</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="openWhatsAppSummaryModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            WhatsApp समरी देखें / भेजें
+          </button>
+          <button type="button" onclick="clearSelectedProfiles()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm transition cursor-pointer">
+            चयन हटाएं
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace Navigation Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/80 p-2 shadow-xs no-print">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="navProfiles" type="button" onclick="switchWorkspaceTab('profiles')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white transition cursor-pointer">
+            रिश्ते खोजें व फ़िल्टर
+          </button>
+          <button id="navInterests" type="button" onclick="switchWorkspaceTab('interests')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            रुचि अनुरोध (Interests)
+          </button>
+          <button id="navAdmin" type="button" onclick="switchWorkspaceTab('admin')" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            संचालक पैनल (Admin & Sync)
+          </button>
+        </div>
+        <div id="memberValidityBanner" class="text-xs font-medium text-slate-600 px-3"></div>
+      </div>
+
+      <!-- TAB 1: PROFILES SEARCH, FILTERS & GRID -->
+      <div id="tabContentProfiles" class="space-y-5">
+        <!-- Multi-Criteria Filter Box -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">विस्तृत मिलान फ़िल्टर (पंथ, गोत्र व विवरण)</h2>
+            <button type="button" onclick="resetFilters()" class="text-xs sm:text-sm font-semibold text-amber-700 hover:text-amber-900 cursor-pointer">
+              सभी फ़िल्टर रीसेट करें
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label for="filterSearch" class="block text-xs font-semibold text-slate-600 mb-1">खोज (कोड, नाम, शिक्षा, व्यवसाय)</label>
+              <input id="filterSearch" type="text" oninput="renderProfiles()" placeholder="उदा. JMB-M-101, CA, इंदौर..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <div>
+              <label for="filterGender" class="block text-xs font-semibold text-slate-600 mb-1">प्रकार (वर / वधू)</label>
+              <select id="filterGender" onchange="renderProfiles()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="">सभी (वर व वधू)</option>
+                <option value="वर">वर (लड़का)</option>
+                <option value="वधू">वधू (लड़की)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterSect" class="block text-xs font-semibold text-slate-600 mb-1">पंथ / समुदाय</label>
+              <select id="filterSect" onchange="renderProfiles()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="">सभी पंथ</option>
+                <option value="दिगंबर">दिगंबर</option>
+                <option value="श्वेतांबर">श्वेतांबर</option>
+                <option value="स्थानकवासी">स्थानकवासी</option>
+                <option value="तेरापंथी">तेरापंथी</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filterSubCaste" class="block text-xs font-semibold text-slate-600 mb-1">उपजाति</label>
+              <input id="filterSubCaste" type="text" oninput="renderProfiles()" placeholder="उदा. खंडेलवाल, ओसवाल, अग्रवाल..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <div>
+              <label for="filterSelfGotra" class="block text-xs font-semibold text-slate-600 mb-1">स्वयं का गोत्र (शामिल करें)</label>
+              <input id="filterSelfGotra" type="text" oninput="renderProfiles()" placeholder="उदा. पाटनी, गोधा..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <div>
+              <label for="filterMaternalGotra" class="block text-xs font-semibold text-slate-600 mb-1">ननिहाल गोत्र (शामिल करें)</label>
+              <input id="filterMaternalGotra" type="text" oninput="renderProfiles()" placeholder="उदा. बाकलीवाल, कासलीवाल..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+
+            <div>
+              <label for="filterExcludeGotra" class="block text-xs font-semibold text-rose-700 mb-1">समान गोत्र वर्जित करें (Exclude Gotra)</label>
+              <input id="filterExcludeGotra" type="text" oninput="renderProfiles()" placeholder="जिस गोत्र को हटाना हो (स्वयं या ननिहाल)" class="w-full rounded-xl border border-rose-200 bg-rose-50/40 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400" />
+            </div>
+
+            <div>
+              <label for="filterCity" class="block text-xs font-semibold text-slate-600 mb-1">शहर / निवास स्थान</label>
+              <input id="filterCity" type="text" oninput="renderProfiles()" placeholder="उदा. ललितपुर, झांसी, भोपाल, दिल्ली..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-1">
+            <div>
+              <label for="filterMinAge" class="block text-xs font-semibold text-slate-600 mb-1">न्यूनतम उम्र (वर्ष)</label>
+              <input id="filterMinAge" type="number" min="18" max="75" oninput="renderProfiles()" placeholder="18" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label for="filterMaxAge" class="block text-xs font-semibold text-slate-600 mb-1">अधिकतम उम्र (वर्ष)</label>
+              <input id="filterMaxAge" type="number" min="18" max="75" oninput="renderProfiles()" placeholder="60" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label for="filterMarital" class="block text-xs font-semibold text-slate-600 mb-1">वैवाहिक स्थिति</label>
+              <select id="filterMarital" onchange="renderProfiles()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="">सभी</option>
+                <option value="अविवाहित">अविवाहित</option>
+                <option value="तलाकशुदा">तलाकशुदा</option>
+                <option value="विधुर/विधवा">विधुर/विधवा</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterManglik" class="block text-xs font-semibold text-slate-600 mb-1">मांगलिक स्थिति</label>
+              <select id="filterManglik" onchange="renderProfiles()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="">सभी</option>
+                <option value="नहीं">नहीं</option>
+                <option value="हाँ">हाँ</option>
+                <option value="आंशिक">आंशिक</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profiles Cards Grid -->
+        <div id="profilesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- TAB 2: INTERESTS WORKFLOW -->
+      <div id="tabContentInterests" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">रुचि अनुरोध एवं संपर्क स्वीकृति (Interest Requests)</h2>
+              <p class="text-xs text-slate-500">सदस्य की रुचि भेजने के बाद संचालक (Admin) द्वारा स्वीकृति मिलने पर संपर्क विवरण अनलॉक होते हैं।</p>
+            </div>
+          </div>
+          <div id="interestsListContainer" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ADMIN PANEL (PROFILES, MEMBERS, CSV, GOOGLE SHEETS / APPS SCRIPT, SETTINGS) -->
+      <div id="tabContentAdmin" class="hidden space-y-6">
+        <!-- A. Add / Edit Profile Form -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="profileFormTitle" class="text-lg font-bold text-slate-900">नई प्रोफ़ाइल जोड़ें</h2>
+            <button id="btnCancelEditProfile" type="button" onclick="cancelEditProfile()" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+              संपादन रद्द करें
+            </button>
+          </div>
+
+          <form id="profileForm" onsubmit="handleSaveProfile(event)" class="space-y-4">
+            <input type="hidden" id="editProfileId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">प्रोफ़ाइल कोड *</label>
+                <input id="pfCode" type="text" required placeholder="उदा. JMB-M-105" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">प्रकार (वर / वधू) *</label>
+                <select id="pfGender" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="वर">वर (लड़का)</option>
+                  <option value="वधू">वधू (लड़की)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">पूरा नाम *</label>
+                <input id="pfFullName" type="text" required placeholder="पूरा नाम" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">उम्र (वर्ष) *</label>
+                <input id="pfAge" type="number" min="18" max="75" required placeholder="28" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">पंथ *</label>
+                <select id="pfSect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="दिगंबर">दिगंबर</option>
+                  <option value="श्वेतांबर">श्वेतांबर</option>
+                  <option value="स्थानकवासी">स्थानकवासी</option>
+                  <option value="तेरापंथी">तेरापंथी</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">उपजाति *</label>
+                <input id="pfSubCaste" type="text" required placeholder="उदा. खंडेलवाल" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">स्वयं का गोत्र *</label>
+                <input id="pfSelfGotra" type="text" required placeholder="उदा. पाटनी" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ननिहाल गोत्र *</label>
+                <input id="pfMaternalGotra" type="text" required placeholder="उदा. बाकलीवाल" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">ऊँचाई</label>
+                <input id="pfHeight" type="text" placeholder="उदा. 5'9&quot;" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">वैवाहिक स्थिति</label>
+                <select id="pfMarital" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="अविवाहित">अविवाहित</option>
+                  <option value="तलाकशुदा">तलाकशुदा</option>
+                  <option value="विधुर/विधवा">विधुर/विधवा</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">मांगलिक स्थिति</label>
+                <select id="pfManglik" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                  <option value="नहीं">नहीं</option>
+                  <option value="हाँ">हाँ</option>
+                  <option value="आंशिक">आंशिक</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">वर्तमान शहर *</label>
+                <input id="pfCity" type="text" required placeholder="उदा. ललितपुर" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">शिक्षा *</label>
+                <input id="pfEducation" type="text" required placeholder="उदा. B.Com, MBA" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">व्यवसाय / कार्य *</label>
+                <input id="pfProfession" type="text" required placeholder="उदा. व्यापार / जॉब" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">वार्षिक आय</label>
+                <input id="pfIncome" type="text" placeholder="उदा. 10-12 LPA" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">संपर्क मोबाइल नंबर *</label>
+                <input id="pfPhone" type="text" required placeholder="10 अंकों का नंबर" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म तिथि</label>
+                <input id="pfDob" type="text" placeholder="उदा. 1998-05-15" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">जन्म समय व स्थान</label>
+                <input id="pfBirthDetails" type="text" placeholder="उदा. 08:30 AM, ललितपुर" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">पिता व माता का विवरण</label>
+                <input id="pfFamily" type="text" placeholder="उदा. श्री..., श्रीमती..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">फ़ोटो (फ़ाइल चुनें या लिंक दें)</label>
+                <div class="flex items-center gap-2">
+                  <input id="pfPhotoFile" type="file" accept="image/*" onchange="handlePhotoFileUpload(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 cursor-pointer" />
+                </div>
+                <input id="pfPhotoUrl" type="text" placeholder="या फ़ोटो URL / Drive लिंक" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">जीवनसाथी एवं परिवार से अपेक्षाएं</label>
+              <textarea id="pfPreferences" rows="2" placeholder="सुशिक्षित, जैन संस्कारवान एवं पारिवारिक जीवनसाथी..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+                प्रोफ़ाइल सेव करें
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- B. CSV Upload/Export, Sample CSV & Google Sheets / Apps Script JSON Sync -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">CSV अपलोड, सैंपल व एक्सपोर्ट</h3>
+            <p class="text-xs text-slate-600">Excel या Google Sheets से डाउनलोड की गई `.csv` फ़ाइल अपलोड करें या सैंपल टेम्पलेट डाउनलोड करें।</p>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <label class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold cursor-pointer transition">
+                CSV फ़ाइल अपलोड करें
+                <input id="csvFileInput" type="file" accept=".csv,text/csv" onchange="handleCsvFileUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="downloadSampleCsv()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs sm:text-sm font-semibold cursor-pointer transition">
+                सैंपल CSV डाउनलोड
+              </button>
+              <button type="button" onclick="exportProfilesCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs sm:text-sm font-semibold cursor-pointer transition">
+                वर्तमान डेटा CSV एक्सपोर्ट
+              </button>
+            </div>
+
+            <div>
+              <label for="importModeSelect" class="block text-xs font-semibold text-slate-700 mb-1">इंपोर्ट / सिंक व्यवहार</label>
+              <select id="importModeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+                <option value="merge">मर्ज करें (कोड के आधार पर अपडेट व नए जोड़ें)</option>
+                <option value="replace">बदलें (मौजूदा प्रोफ़ाइल सूची को नए डेटा से बदलें)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Google Sheets / Apps Script JSON सिंक</h3>
+              <span id="sheetStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">सिंक तैयार</span>
+            </div>
+            <p class="text-xs text-slate-600">
+              Google Sheet का <strong>Publish to web (.csv)</strong> लिंक या <strong>Google Apps Script Web App (/exec)</strong> JSON लिंक दर्ज करें।
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="sheetUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec या ...output=csv" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" onclick="syncFromGoogleSheet()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold cursor-pointer transition shrink-0">
+                Sync Now
+              </button>
+            </div>
+            <details class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
+              <summary class="font-semibold cursor-pointer text-slate-900">Google Apps Script (doGet JSON) सैंपल कोड देखें</summary>
+              <pre class="mt-2 overflow-x-auto bg-slate-900 text-emerald-200 p-3 rounded-lg text-[11px] leading-relaxed">function doGet(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length &lt; 2) {
+    return ContentService.createTextOutput(JSON.stringify({ profiles: [] }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  const headers = rows[0].map(h =&gt; String(h).trim());
+  const profiles = rows.slice(1)
+    .filter(r =&gt; r.some(c =&gt; String(c).trim() !== ""))
+    .map((r, i) =&gt; {
+      const item = {};
+      headers.forEach((h, idx) =&gt; { item[h] = r[idx] ?? ""; });
+      if (!item.code) item.code = "JMB-" + (i + 101);
+      return item;
+    });
+  return ContentService
+    .createTextOutput(JSON.stringify({ profiles }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- C. Member Accounts & Validity Manager -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">सदस्य लॉगिन आईडी, पासवर्ड व वैधता प्रबंधन</h3>
+          <form id="memberForm" onsubmit="handleAddMember(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input id="memIdInput" type="text" required placeholder="Member ID (उदा. MEM102)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="memPassInput" type="text" required placeholder="Password" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="memNameInput" type="text" required placeholder="सदस्य / परिवार का नाम" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="memValidInput" type="date" required class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2 cursor-pointer transition">
+              सदस्य जोड़ें
+            </button>
+          </form>
+          <div id="membersTableContainer" class="overflow-x-auto"></div>
+        </div>
+
+        <!-- D. Bureau Settings & JSON Backup/Reset -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">ब्यूरो सेटिंग्स, Admin पासवर्ड व बैकअप</h3>
+          <form id="settingsForm" onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">ब्यूरो का नाम</label>
+              <input id="setBureauName" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">पता</label>
+              <input id="setAddress" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">फ़ोन / WhatsApp नंबर</label>
+              <input id="setPhone" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Admin पासवर्ड</label>
+              <input id="setAdminPass" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold cursor-pointer transition">
+                  सेटिंग्स सेव करें
+                </button>
+                <button type="button" onclick="downloadJsonBackup()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer transition">
+                  JSON बैकअप डाउनलोड
+                </button>
+                <label class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer transition">
+                  JSON बैकअप रीस्टोर
+                  <input type="file" accept=".json,application/json" onchange="handleJsonRestore(event)" class="hidden" />
+                </label>
+              </div>
+              <button type="button" onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold cursor-pointer transition">
+                डेमो डेटा रीसेट करें
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Biodata Print / PDF Modal -->
+  <div id="biodataModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="max-w-3xl mx-auto my-6 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="bg-amber-50 border-b border-amber-200 px-6 py-4 flex items-center justify-between gap-2 no-print">
+        <span class="text-sm font-bold text-amber-950">पूर्ण बायोडाटा व्यू (प्रिंट / PDF)</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold cursor-pointer">
+            प्रिंट / Save as PDF
+          </button>
+          <button type="button" onclick="closeModal('biodataModal')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">
+            बंद करें
+          </button>
+        </div>
+      </div>
+      <div id="biodataModalBody" class="p-6 sm:p-8 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Summary Modal -->
+  <div id="whatsappModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="max-w-2xl mx-auto my-8 bg-white rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-lg font-bold text-slate-900">WhatsApp परिचय सूची (Summary)</h3>
+        <button type="button" onclick="closeModal('whatsappModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+          बंद करें
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">सुरक्षा के लिए इस सूची में व्यक्तिगत संपर्क नंबर शामिल नहीं किए गए हैं; विवरण के लिए ब्यूरो से संपर्क किया जा सकता है।</p>
+      <textarea id="whatsappSummaryText" rows="12" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm leading-relaxed bg-slate-50"></textarea>
+      <div class="flex flex-wrap items-center justify-end gap-2.5">
+        <button type="button" onclick="copyWhatsAppSummary()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer">
+          संदेश कॉपी करें
+        </button>
+        <button type="button" onclick="shareWhatsAppSummary()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer">
+          WhatsApp पर खोलें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy & Bureau Guidelines Modal -->
+  <div id="guidelinesModal" class="fixed inset-0 z-40 hidden bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="max-w-2xl mx-auto my-8 bg-white rounded-2xl shadow-xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-lg font-bold text-slate-900">गोपनीयता नीति एवं ब्यूरो नियम</h3>
+        <button type="button" onclick="closeModal('guidelinesModal')" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+          बंद करें
+        </button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p><strong>1. ब्यूरो परिचय:</strong> यह पोर्टल <strong>जैन मैरिज ब्यूरो</strong>, पता: <strong>आजादपुरा, ललितपुर</strong>, संपर्क/WhatsApp: <strong>7307853098</strong> के अंतर्गत जैन समाज के परिवारों के वैवाहिक परिचय एवं मिलान हेतु संचालित है।</p>
+        <p><strong>2. गोपनीयता व संपर्क सुरक्षा:</strong> सदस्यों की गोपनीयता बनाए रखने के लिए व्यक्तिगत मोबाइल नंबर एवं विस्तृत संपर्क विवरण सामान्यतः सुरक्षित रखे जाते हैं। रुचि (Interest) भेजने और संचालक की स्वीकृति के उपरांत ही आगे की संपर्क प्रक्रिया होती है।</p>
+        <p><strong>3. गोत्र व पारिवारिक मर्यादा:</strong> स्वयं एवं ननिहाल गोत्र सहित सभी पारिवारिक व कुंडली विवरण का सत्यापन एवं अंतिम निर्णय दोनों परिवारों के विवेक व सहमति पर आधारित है।</p>
+        <p><strong>4. डेटा का जिम्मेदार उपयोग:</strong> किसी भी सदस्य की जानकारी का व्यावसायिक, अवांछित या अनधिकृत उपयोग पूर्णतः वर्जित है।</p>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeModal('guidelinesModal')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold cursor-pointer">
+          समझ गया
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "JAIN_MARRIAGE_BUREAU_LALITPUR_V1";
+
+    const DEFAULT_SETTINGS = {
+      bureauName: "जैन मैरिज ब्यूरो",
+      address: "आजादपुरा, ललितपुर",
+      whatsappNumber: "7307853098",
+      adminId: "ADMIN",
+      adminPassword: "admin123",
+      tagline: "पंथ, उपजाति व गोत्र मिलान के साथ सुरक्षित वैवाहिक खोज। सदस्य अपनी आईडी-पासवर्ड से रिश्ते देखें और संचालक (Admin) CSV, Google Sheets या Apps Script JSON से डेटा प्रबंधित करें।"
+    };
+
+    const DEFAULT_MEMBERS = [
+      {
+        id: "MEM101",
+        password: "jain123",
+        name: "जैन परिवार (सदस्य डेमो)",
+        validUntil: "2027-12-31",
+        active: true
+      }
+    ];
+
+    const DEFAULT_PROFILES = [
+      {
+        id: "prof_1",
+        code: "JMB-M-101",
+        gender: "वर",
+        fullName: "आदित्य जैन",
+        age: 29,
+        sect: "दिगंबर",
+        subCaste: "खंडेलवाल",
+        selfGotra: "पाटनी",
+        maternalGotra: "बाकलीवाल",
+        height: "5'10\"",
+        maritalStatus: "अविवाहित",
+        manglik: "नहीं",
+        city: "ललितपुर",
+        education: "B.Com, MBA (Finance)",
+        profession: "स्वयं का व्यापार (अनाज व किराना)",
+        income: "12-15 LPA",
+        phone: "9415000101",
+        dob: "1997-07-18",
+        birthDetails: "07:45 AM, ललितपुर",
+        family: "पिता: श्री प्रकाश चंद्र जैन (व्यापार), माता: श्रीमती सुधा जैन (गृहकार्य)",
+        preferences: "सुशिक्षित, जैन संस्कारवान, मिलनसार व पारिवारिक वधू।"
+      },
+      {
+        id: "prof_2",
+        code: "JMB-F-102",
+        gender: "वधू",
+        fullName: "अन्वेषा जैन",
+        age: 26,
+        sect: "दिगंबर",
+        subCaste: "गोलापूर्व",
+        selfGotra: "अजमेरा",
+        maternalGotra: "सोगानी",
+        height: "5'5\"",
+        maritalStatus: "अविवाहित",
+        manglik: "नहीं",
+        city: "झांसी",
+        education: "M.Sc, B.Ed",
+        profession: "शिक्षिका (शासकीय/निजी विद्यालय)",
+        income: "6-8 LPA",
+        phone: "9415000102",
+        dob: "2000-03-22",
+        birthDetails: "06:15 PM, झांसी",
+        family: "पिता: श्री राजेंद्र कुमार जैन (सेवानिवृत्त), माता: श्रीमती मीना जैन (गृहकार्य)",
+        preferences: "प्रतिष्ठित, समझदार व पारिवारिक मूल्यों को महत्व देने वाला वर।"
+      },
+      {
+        id: "prof_3",
+        code: "JMB-M-103",
+        gender: "वर",
+        fullName: "सिद्धार्थ जैन",
+        age: 31,
+        sect: "श्वेतांबर",
+        subCaste: "ओसवाल",
+        selfGotra: "कोठारी",
+        maternalGotra: "भंडारी",
+        height: "5'9\"",
+        maritalStatus: "अविवाहित",
+        manglik: "आंशिक",
+        city: "इंदौर",
+        education: "CA",
+        profession: "चार्टर्ड अकाउंटेंट / टैक्स कंसल्टेंट",
+        income: "18-22 LPA",
+        phone: "9415000103",
+        dob: "1995-11-09",
+        birthDetails: "10:20 AM, इंदौर",
+        family: "पिता: श्री विनोद जैन (व्यापार), माता: श्रीमती रेखा जैन (गृहकार्य)",
+        preferences: "शिक्षित, विनम्र व परिवार को साथ लेकर चलने वाली जीवनसाथी।"
+      },
+      {
+        id: "prof_4",
+        code: "JMB-F-104",
+        gender: "वधू",
+        fullName: "प्राची जैन",
+        age: 27,
+        sect: "स्थानकवासी",
+        subCaste: "अग्रवाल",
+        selfGotra: "गर्ग",
+        maternalGotra: "बंसल",
+        height: "5'4\"",
+        maritalStatus: "अविवाहित",
+        manglik: "नहीं",
+        city: "भोपाल",
+        education: "B.Tech (CS)",
+        profession: "सॉफ्टवेयर इंजीनियर",
+        income: "10-12 LPA",
+        phone: "9415000104",
+        dob: "1999-09-14",
+        birthDetails: "04:05 AM, भोपाल",
+        family: "पिता: श्री संजीव जैन (सेवा), माता: श्रीमती कविता जैन (गृहकार्य)",
+        preferences: "आधुनिक व पारंपरिक संतुलन रखने वाला, करियर-ओरिएंटेड व पारिवारिक वर।"
+      }
+    ];
+
+    let state = loadState();
+    let loginTabRole = "member";
+    let currentSession = null; // { role: 'member' | 'admin', id, name, validUntil }
+    let selectedProfileIds = new Set();
+    let activeWorkspaceTab = "profiles";
+
+    function createDefaultState() {
+      return {
+        settings: { ...DEFAULT_SETTINGS },
+        members: DEFAULT_MEMBERS.map(m => ({ ...m })),
+        profiles: DEFAULT_PROFILES.map(p => ({ ...p })),
+        interests: [],
+        sheetUrl: ""
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+          members: Array.isArray(parsed.members) && parsed.members.length ? parsed.members : DEFAULT_MEMBERS.map(m => ({ ...m })),
+          profiles: Array.isArray(parsed.profiles) && parsed.profiles.length ? parsed.profiles : DEFAULT_PROFILES.map(p => ({ ...p })),
+          interests: Array.isArray(parsed.interests) ? parsed.interests : [],
+          sheetUrl: typeof parsed.sheetUrl === "string" ? parsed.sheetUrl : ""
+        };
+      } catch (err) {
+        console.error("Storage load error:", err);
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error("Storage save error:", err);
+        notify("ब्राउज़र स्टोरेज में सेव करते समय समस्या आई।", "error");
+      }
+    }
+
+    function notify(message, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      if (!banner) return;
+      const styles = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-900 text-emerald-50 border-emerald-700",
+        warn: "bg-amber-100 text-amber-950 border-amber-300",
+        error: "bg-rose-900 text-rose-50 border-rose-700"
+      };
+      banner.className = `fixed top-4 right-4 z-50 max-w-md rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all no-print ${styles[type] || styles.info}`;
+      banner.textContent = message;
+      banner.classList.remove("hidden");
+      clearTimeout(notify._timer);
+      notify._timer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 4200);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function applyBranding() {
+      const { bureauName, address, whatsappNumber, tagline } = state.settings;
+      document.title = `${bureauName} — ${address} | वैवाहिक परिचय एवं मिलान पोर्टल`;
+      document.getElementById("headerBureauName").textContent = bureauName;
+      document.getElementById("headerBureauSub").textContent = `पता: ${address} • फ़ोन / WhatsApp: ${whatsappNumber}`;
+      document.getElementById("loginTagline").textContent = tagline;
+      document.getElementById("cardBureauAddress").textContent = address;
+      document.getElementById("cardBureauPhone").textContent = whatsappNumber;
+    }
+
+    function setLoginRoleTab(role) {
+      loginTabRole = role;
+      const memberBtn = document.getElementById("tabMemberLogin");
+      const adminBtn = document.getElementById("tabAdminLogin");
+      const idLabel = document.getElementById("loginIdLabel");
+      const idInput = document.getElementById("loginIdInput");
+      const passInput = document.getElementById("loginPasswordInput");
+
+      if (role === "member") {
+        memberBtn.className = "w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer";
+        adminBtn.className = "w-1/2 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        idLabel.textContent = "सदस्य आईडी (Member ID)";
+        idInput.placeholder = "उदा. MEM101";
+        idInput.value = "";
+        passInput.value = "";
+      } else {
+        adminBtn.className = "w-1/2 py-2.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-xs transition cursor-pointer";
+        memberBtn.className = "w-1/2 py-2.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        idLabel.textContent = "संचालक आईडी (Admin ID)";
+        idInput.placeholder = "उदा. ADMIN";
+        idInput.value = "";
+        passInput.value = "";
+      }
+    }
+
+    function fillDemoLogin(role) {
+      if (role === "member") {
+        setLoginRoleTab("member");
+        document.getElementById("loginIdInput").value = "MEM101";
+        document.getElementById("loginPasswordInput").value = "jain123";
+      } else {
+        setLoginRoleTab("admin");
+        document.getElementById("loginIdInput").value = state.settings.adminId || "ADMIN";
+        document.getElementById("loginPasswordInput").value = state.settings.adminPassword || "admin123";
+      }
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const idVal = document.getElementById("loginIdInput").value.trim();
+      const passVal = document.getElementById("loginPasswordInput").value;
+
+      if (loginTabRole === "admin") {
+        if (idVal.toLowerCase() === (state.settings.adminId || "ADMIN").toLowerCase() && passVal === state.settings.adminPassword) {
+          currentSession = {
+            role: "admin",
+            id: state.settings.adminId || "ADMIN",
+            name: "संचालक (Admin)"
+          };
+          onLoginSuccess();
+        } else {
+          notify("अमान्य संचालक आईडी या पासवर्ड।", "error");
+        }
+        return;
+      }
+
+      const member = state.members.find(
+        m => String(m.id).trim().toLowerCase() === idVal.toLowerCase() && m.password === passVal
+      );
+
+      if (!member) {
+        notify("अमान्य सदस्य आईडी या पासवर्ड।", "error");
+        return;
+      }
+      if (!member.active) {
+        notify("यह सदस्य खाता वर्तमान में निष्क्रिय है। कृपया ब्यूरो से संपर्क करें।", "warn");
+        return;
+      }
+      if (member.validUntil) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (member.validUntil < todayStr) {
+          notify(`सदस्यता वैधता (${member.validUntil}) समाप्त हो चुकी है। नवीनीकरण हेतु ${state.settings.whatsappNumber} पर संपर्क करें।`, "warn");
+          return;
+        }
+      }
+
+      currentSession = {
+        role: "member",
+        id: member.id,
+        name: member.name,
+        validUntil: member.validUntil
+      };
+      onLoginSuccess();
+    }
+
+    function onLoginSuccess() {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("workspaceView").classList.remove("hidden");
+      document.getElementById("sessionBar").classList.remove("hidden");
+      document.getElementById("sessionBar").classList.add("flex");
+
+      const badge = document.getElementById("activeUserBadge");
+      const navAdmin = document.getElementById("navAdmin");
+      const validityBanner = document.getElementById("memberValidityBanner");
+
+      if (currentSession.role === "admin") {
+        badge.textContent = `संचालक: ${currentSession.name} (${currentSession.id})`;
+        navAdmin.classList.remove("hidden");
+        validityBanner.textContent = `ब्यूरो: ${state.settings.bureauName} (${state.settings.address})`;
+        populateSettingsForm();
+        renderMembersTable();
+        document.getElementById("sheetUrlInput").value = state.sheetUrl || "";
+      } else {
+        badge.textContent = `सदस्य: ${currentSession.name} (${currentSession.id})`;
+        navAdmin.classList.add("hidden");
+        validityBanner.textContent = currentSession.validUntil ? `वैधता दिनांक: ${currentSession.validUntil}` : "सक्रिय सदस्य";
+        if (activeWorkspaceTab === "admin") {
+          activeWorkspaceTab = "profiles";
+        }
+      }
+
+      switchWorkspaceTab(activeWorkspaceTab);
+      renderProfiles();
+      renderInterests();
+      notify(`${currentSession.name} के रूप में लॉगिन सफल।`, "success");
+    }
+
+    function logoutUser() {
+      currentSession = null;
+      selectedProfileIds.clear();
+      document.getElementById("workspaceView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("sessionBar").classList.add("hidden");
+      document.getElementById("sessionBar").classList.remove("flex");
+      document.getElementById("loginForm").reset();
+      setLoginRoleTab("member");
+      notify("आप सफलतापूर्वक लॉगआउट हो गए हैं।", "info");
+    }
+
+    function switchWorkspaceTab(tabName) {
+      activeWorkspaceTab = tabName;
+      const tabs = ["profiles", "interests", "admin"];
+      tabs.forEach(t => {
+        const btn = document.getElementById("nav" + t.charAt(0).toUpperCase() + t.slice(1));
+        const content = document.getElementById("tabContent" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (!btn || !content) return;
+        if (t === tabName) {
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white transition cursor-pointer";
+          content.classList.remove("hidden");
+        } else {
+          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer";
+          content.classList.add("hidden");
+        }
+      });
+
+      if (tabName === "interests") {
+        renderInterests();
+      } else if (tabName === "admin" && currentSession?.role === "admin") {
+        renderMembersTable();
+        populateSettingsForm();
+      }
+    }
+
+    function getFilteredProfiles() {
+      const q = (document.getElementById("filterSearch")?.value || "").trim().toLowerCase();
+      const gender = document.getElementById("filterGender")?.value || "";
+      const sect = document.getElementById("filterSect")?.value || "";
+      const subCaste = (document.getElementById("filterSubCaste")?.value || "").trim().toLowerCase();
+      const selfGotra = (document.getElementById("filterSelfGotra")?.value || "").trim().toLowerCase();
+      const maternalGotra = (document.getElementById("filterMaternalGotra")?.value || "").trim().toLowerCase();
+      const excludeGotra = (document.getElementById("filterExcludeGotra")?.value || "").trim().toLowerCase();
+      const city = (document.getElementById("filterCity")?.value || "").trim().toLowerCase();
+      const minAge = parseInt(document.getElementById("filterMinAge")?.value || "", 10);
+      const maxAge = parseInt(document.getElementById("filterMaxAge")?.value || "", 10);
+      const marital = document.getElementById("filterMarital")?.value || "";
+      const manglik = document.getElementById("filterManglik")?.value || "";
+
+      return state.profiles.filter(p => {
+        if (gender && p.gender !== gender) return false;
+        if (sect && p.sect !== sect) return false;
+        if (subCaste && !String(p.subCaste || "").toLowerCase().includes(subCaste)) return false;
+        if (selfGotra && !String(p.selfGotra || "").toLowerCase().includes(selfGotra)) return false;
+        if (maternalGotra && !String(p.maternalGotra || "").toLowerCase().includes(maternalGotra)) return false;
+
+        if (excludeGotra) {
+          const pSelf = String(p.selfGotra || "").toLowerCase();
+          const pMat = String(p.maternalGotra || "").toLowerCase();
+          if (pSelf.includes(excludeGotra) || pMat.includes(excludeGotra)) {
+            return false;
+          }
+        }
+
+        if (city && !String(p.city || "").toLowerCase().includes(city)) return false;
+        if (!Number.isNaN(minAge) && Number(p.age) < minAge) return false;
+        if (!Number.isNaN(maxAge) && Number(p.age) > maxAge) return false;
+        if (marital && p.maritalStatus !== marital) return false;
+        if (manglik && p.manglik !== manglik) return false;
+
+        if (q) {
+          const hay = [
+            p.code, p.fullName, p.sect, p.subCaste, p.selfGotra,
+            p.maternalGotra, p.city, p.education, p.profession, p.income
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function resetFilters() {
+      [
+        "filterSearch", "filterGender", "filterSect", "filterSubCaste",
+        "filterSelfGotra", "filterMaternalGotra", "filterExcludeGotra",
+        "filterCity", "filterMinAge", "filterMaxAge", "filterMarital", "filterManglik"
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      renderProfiles();
+    }
+
+    function getInterestForProfile(profileId) {
+      if (!currentSession) return null;
+      if (currentSession.role === "admin") {
+        return state.interests.find(i => i.profileId === profileId && i.status === "approved") || null;
+      }
+      return state.interests.find(i => i.profileId === profileId && i.memberId === currentSession.id) || null;
+    }
+
+    function canViewContact(profile) {
+      if (!currentSession) return false;
+      if (currentSession.role === "admin") return true;
+      const interest = state.interests.find(
+        i => i.profileId === profile.id && i.memberId === currentSession.id && i.status === "approved"
+      );
+      return Boolean(interest);
+    }
+
+    function renderProfiles() {
+      const filtered = getFilteredProfiles();
+      document.getElementById("kpiTotalProfiles").textContent = String(state.profiles.length);
+      document.getElementById("kpiFilteredProfiles").textContent = String(filtered.length);
+      document.getElementById("kpiSelectedProfiles").textContent = String(selectedProfileIds.size);
+      document.getElementById("kpiInterestsCount").textContent = String(state.interests.length);
+
+      updateSelectedBatchBar();
+
+      const grid = document.getElementById("profilesGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-base font-bold text-slate-800">दिए गए फ़िल्टर के अनुसार कोई प्रोफ़ाइल नहीं मिली।</div>
+            <p class="text-xs text-slate-500">कृपया गोत्र, उम्र या पंथ फ़िल्टर में बदलाव करें या रीसेट करें।</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isChecked = selectedProfileIds.has(p.id);
+        const interest = getInterestForProfile(p.id);
+        const contactAllowed = canViewContact(p);
+        const isAdmin = currentSession?.role === "admin";
+
+        let interestBtnHtml = "";
+        if (isAdmin) {
+          interestBtnHtml = `<span class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">Admin दृश्य</span>`;
+        } else if (!interest) {
+          interestBtnHtml = `<button type="button" onclick="sendInterest('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer transition">❤️ रुचि भेजें</button>`;
+        } else if (interest.status === "approved") {
+          interestBtnHtml = `<span class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-100 text-emerald-900 border border-emerald-300">✓ संपर्क स्वीकृत</span>`;
+        } else {
+          interestBtnHtml = `<span class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300">⏳ स्वीकृति प्रतीक्षित</span>`;
+        }
+
+        const adminActionsHtml = isAdmin
+          ? `<div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">
+               <button type="button" onclick="startEditProfile('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer">संपादित करें</button>
+               <button type="button" onclick="deleteProfile('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">हटाएं</button>
+             </div>`
+          : "";
+
+        const photoSectionHtml = p.photoUrl
+          ? `<img src="${escapeHtml(p.photoUrl)}" alt="${escapeHtml(p.fullName)}" onerror="this.style.display='none'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />`
+          : `<div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-900 font-bold flex items-center justify-center text-lg border border-amber-200 shrink-0">${escapeHtml(p.gender === "वधू" ? "वधू" : "वर")}</div>`;
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs hover:border-amber-300 transition flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${photoSectionHtml}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">${escapeHtml(p.code)}</span>
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(p.gender)} • ${escapeHtml(p.age)} वर्ष</span>
+                    </div>
+                    <h3 class="text-base font-bold text-slate-900 truncate mt-1">${escapeHtml(p.fullName)}</h3>
+                    <p class="text-xs text-slate-500 truncate">${escapeHtml(p.sect)} • ${escapeHtml(p.subCaste)} • ${escapeHtml(p.city)}</p>
+                  </div>
+                </div>
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">
+                  <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleSelectProfile('${escapeHtml(p.id)}')" class="rounded text-amber-600 focus:ring-amber-500 cursor-pointer" />
+                  <span>चुनें</span>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs bg-amber-50/60 border border-amber-100 rounded-xl p-3">
+                <div><span class="text-slate-500">स्वयं गोत्र:</span> <strong class="text-slate-900">${escapeHtml(p.selfGotra)}</strong></div>
+                <div><span class="text-slate-500">ननिहाल गोत्र:</span> <strong class="text-slate-900">${escapeHtml(p.maternalGotra)}</strong></div>
+                <div><span class="text-slate-500">ऊँचाई:</span> <strong class="text-slate-800">${escapeHtml(p.height || "-")}</strong></div>
+                <div><span class="text-slate-500">मांगलिक:</span> <strong class="text-slate-800">${escapeHtml(p.manglik || "नहीं")}</strong></div>
+              </div>
+
+              <div class="space-y-1 text-xs text-slate-700">
+                <div><span class="font-semibold text-slate-500">शिक्षा:</span> ${escapeHtml(p.education)}</div>
+                <div><span class="font-semibold text-slate-500">कार्य/आय:</span> ${escapeHtml(p.profession)} ${p.income ? `(${escapeHtml(p.income)})` : ""}</div>
+                <div>
+                  <span class="font-semibold text-slate-500">संपर्क:</span>
+                  ${contactAllowed
+                    ? `<strong class="text-emerald-800">${escapeHtml(p.phone)}</strong>`
+                    : `<span class="text-slate-500 italic">रुचि स्वीकृति के बाद उपलब्ध</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <button type="button" onclick="openBiodataModal('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition">
+                  बायोडाटा / PDF
+                </button>
+                ${interestBtnHtml}
+              </div>
+              ${adminActionsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleSelectProfile(profileId) {
+      if (selectedProfileIds.has(profileId)) {
+        selectedProfileIds.delete(profileId);
+      } else {
+        selectedProfileIds.add(profileId);
+      }
+      document.getElementById("kpiSelectedProfiles").textContent = String(selectedProfileIds.size);
+      updateSelectedBatchBar();
+    }
+
+    function clearSelectedProfiles() {
+      selectedProfileIds.clear();
+      renderProfiles();
+    }
+
+    function updateSelectedBatchBar() {
+      const bar = document.getElementById("selectedBatchBar");
+      const countText = document.getElementById("selectedBatchCountText");
+      if (selectedProfileIds.size > 0) {
+        bar.classList.remove("hidden");
+        countText.textContent = `${selectedProfileIds.size} प्रोफ़ाइल चुनी गई हैं`;
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function openWhatsAppSummaryModal() {
+      const chosen = state.profiles.filter(p => selectedProfileIds.has(p.id));
+      if (!chosen.length) {
+        notify("कृपया कम से कम एक प्रोफ़ाइल चुनें।", "warn");
+        return;
+      }
+
+      const lines = [
+        `*${state.settings.bureauName}*`,
+        `पता: ${state.settings.address} | संपर्क: ${state.settings.whatsappNumber}`,
+        `------------------------------------`,
+        `चयनित परिचय सूची (${chosen.length} प्रोफ़ाइल):`,
+        ``
+      ];
+
+      chosen.forEach((p, idx) => {
+        lines.push(`${idx + 1}. *${p.code}* — ${p.fullName} (${p.gender}, ${p.age} वर्ष)`);
+        lines.push(`   पंथ/उपजाति: ${p.sect} / ${p.subCaste}`);
+        lines.push(`   गोत्र: स्वयं ${p.selfGotra} | ननिहाल ${p.maternalGotra}`);
+        lines.push(`   शिक्षा/कार्य: ${p.education} | ${p.profession}`);
+        lines.push(`   शहर: ${p.city} | मांगलिक: ${p.manglik}`);
+        lines.push(``);
+      });
+
+      lines.push(`संपर्क व आगे की जानकारी हेतु ${state.settings.bureauName} (${state.settings.whatsappNumber}) पर संपर्क करें।`);
+
+      document.getElementById("whatsappSummaryText").value = lines.join("\n");
+      document.getElementById("whatsappModal").classList.remove("hidden");
+    }
+
+    function copyWhatsAppSummary() {
+      const ta = document.getElementById("whatsappSummaryText");
+      if (!ta) return;
+      ta.select();
+      try {
+        document.execCommand("copy");
+        notify("WhatsApp समरी क्लिपबोर्ड पर कॉपी हो गई है।", "success");
+      } catch (err) {
+        notify("कॉपी नहीं हो सका, कृपया टेक्स्ट को मैन्युअल रूप से कॉपी करें।", "warn");
+      }
+    }
+
+    function shareWhatsAppSummary() {
+      const text = document.getElementById("whatsappSummaryText").value || "";
+      const phoneDigits = String(state.settings.whatsappNumber || "7307853098").replace(/\D/g, "");
+      const url = `https://wa.me/91${phoneDigits}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function openBiodataModal(profileId) {
+      const p = state.profiles.find(item => item.id === profileId);
+      if (!p) return;
+      const contactAllowed = canViewContact(p);
+
+      const html = `
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-amber-700">${escapeHtml(state.settings.bureauName)} • ${escapeHtml(state.settings.address)}</div>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">${escapeHtml(p.fullName)} <span class="text-base font-semibold text-slate-600">(${escapeHtml(p.code)})</span></h2>
+            <p class="text-sm text-slate-600">${escapeHtml(p.gender)} • ${escapeHtml(p.age)} वर्ष • ${escapeHtml(p.sect)} (${escapeHtml(p.subCaste)})</p>
+          </div>
+          <div class="text-right text-xs text-slate-500">
+            <div>ब्यूरो संपर्क: <strong>${escapeHtml(state.settings.whatsappNumber)}</strong></div>
+            <div>स्थिति: <strong>${escapeHtml(p.maritalStatus)}</strong></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>स्वयं गोत्र:</strong> ${escapeHtml(p.selfGotra)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>ननिहाल गोत्र:</strong> ${escapeHtml(p.maternalGotra)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>ऊँचाई:</strong> ${escapeHtml(p.height || "-")}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>मांगलिक स्थिति:</strong> ${escapeHtml(p.manglik || "नहीं")}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>जन्म तिथि:</strong> ${escapeHtml(p.dob || "-")}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>जन्म समय / स्थान:</strong> ${escapeHtml(p.birthDetails || "-")}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>शिक्षा:</strong> ${escapeHtml(p.education)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70"><strong>व्यवसाय / आय:</strong> ${escapeHtml(p.profession)} ${p.income ? `(${escapeHtml(p.income)})` : ""}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2"><strong>निवास शहर:</strong> ${escapeHtml(p.city)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2"><strong>पारिवारिक विवरण:</strong> ${escapeHtml(p.family || "-")}</div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 sm:col-span-2"><strong>अपेक्षाएं:</strong> ${escapeHtml(p.preferences || "-")}</div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 sm:col-span-2">
+            <strong>संपर्क नंबर:</strong>
+            ${contactAllowed
+              ? `<span class="text-emerald-800 font-bold">${escapeHtml(p.phone)}</span>`
+              : `<span class="text-slate-600">रुचि भेजकर संचालक से स्वीकृति प्राप्त होने के बाद उपलब्ध।</span>`
+            }
+          </div>
+        </div>
+      `;
+
+      document.getElementById("biodataModalBody").innerHTML = html;
+      document.getElementById("biodataModal").classList.remove("hidden");
+    }
+
+    function openGuidelinesModal() {
+      document.getElementById("guidelinesModal").classList.remove("hidden");
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId)?.classList.add("hidden");
+    }
+
+    function sendInterest(profileId) {
+      if (!currentSession || currentSession.role !== "member") {
+        notify("कृपया सदस्य के रूप में लॉगिन करें।", "warn");
+        return;
+      }
+      const existing = state.interests.find(i => i.profileId === profileId && i.memberId === currentSession.id);
+      if (existing) {
+        notify("इस प्रोफ़ाइल के लिए आपकी रुचि पहले ही दर्ज है।", "info");
+        return;
+      }
+      const profile = state.profiles.find(p => p.id === profileId);
+      state.interests.push({
+        id: "int_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        profileId,
+        profileCode: profile ? profile.code : "",
+        profileName: profile ? profile.fullName : "",
+        memberId: currentSession.id,
+        memberName: currentSession.name,
+        status: "pending",
+        createdAt: new Date().toLocaleString("hi-IN")
+      });
+      saveState();
+      renderProfiles();
+      renderInterests();
+      notify("रुचि अनुरोध भेज दिया गया है। संचालक की स्वीकृति के बाद संपर्क विवरण दिखेंगे।", "success");
+    }
+
+    function approveInterest(interestId, approve = true) {
+      if (currentSession?.role !== "admin") return;
+      const item = state.interests.find(i => i.id === interestId);
+      if (!item) return;
+      item.status = approve ? "approved" : "rejected";
+      saveState();
+      renderInterests();
+      renderProfiles();
+      notify(approve ? "संपर्क स्वीकृत कर दिया गया है।" : "रुचि अनुरोध अस्वीकृत किया गया।", "info");
+    }
+
+    function renderInterests() {
+      const container = document.getElementById("interestsListContainer");
+      if (!container) return;
+      document.getElementById("kpiInterestsCount").textContent = String(state.interests.length);
+
+      const list = currentSession?.role === "admin"
+        ? state.interests
+        : state.interests.filter(i => i.memberId === currentSession?.id);
+
+      if (!list.length) {
+        container.innerHTML = `<div class="text-sm text-slate-500 py-4">अभी कोई रुचि अनुरोध उपलब्ध नहीं है।</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const profile = state.profiles.find(p => p.id === item.profileId);
+        const statusBadge = item.status === "approved"
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">स्वीकृत (Approved)</span>`
+          : item.status === "rejected"
+            ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-900">अस्वीकृत</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">प्रतीक्षित</span>`;
+
+        const contactLine = item.status === "approved" && profile
+          ? `<div class="text-xs text-emerald-800 font-semibold mt-1">संपर्क नंबर: ${escapeHtml(profile.phone)}</div>`
+          : "";
+
+        const adminBtns = currentSession?.role === "admin"
+          ? `<div class="flex items-center gap-2">
+               <button type="button" onclick="approveInterest('${escapeHtml(item.id)}', true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">✓ संपर्क स्वीकृत करें</button>
+               <button type="button" onclick="approveInterest('${escapeHtml(item.id)}', false)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">अस्वीकृत</button>
+             </div>`
+          : "";
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
+            <div>
+              <div class="text-sm font-bold text-slate-900">${escapeHtml(item.profileName)} (${escapeHtml(item.profileCode)})</div>
+              <div class="text-xs text-slate-600">सदस्य: <strong>${escapeHtml(item.memberName)}</strong> (${escapeHtml(item.memberId)}) • ${escapeHtml(item.createdAt)}</div>
+              ${contactLine}
+            </div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+              ${statusBadge}
+              ${adminBtns}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handlePhotoFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1200000) {
+        notify("कृपया 1.2 MB से छोटी फ़ोटो चुनें या लिंक दें।", "warn");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("pfPhotoUrl").value = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveProfile(event) {
+      event.preventDefault();
+      if (currentSession?.role !== "admin") return;
+
+      const editId = document.getElementById("editProfileId").value;
+      const record = {
+        id: editId || ("prof_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+        code: document.getElementById("pfCode").value.trim(),
+        gender: document.getElementById("pfGender").value,
+        fullName: document.getElementById("pfFullName").value.trim(),
+        age: parseInt(document.getElementById("pfAge").value, 10) || 25,
+        sect: document.getElementById("pfSect").value,
+        subCaste: document.getElementById("pfSubCaste").value.trim(),
+        selfGotra: document.getElementById("pfSelfGotra").value.trim(),
+        maternalGotra: document.getElementById("pfMaternalGotra").value.trim(),
+        height: document.getElementById("pfHeight").value.trim(),
+        maritalStatus: document.getElementById("pfMarital").value,
+        manglik: document.getElementById("pfManglik").value,
+        city: document.getElementById("pfCity").value.trim(),
+        education: document.getElementById("pfEducation").value.trim(),
+        profession: document.getElementById("pfProfession").value.trim(),
+        income: document.getElementById("pfIncome").value.trim(),
+        phone: document.getElementById("pfPhone").value.trim(),
+        dob: document.getElementById("pfDob").value.trim(),
+        birthDetails: document.getElementById("pfBirthDetails").value.trim(),
+        family: document.getElementById("pfFamily").value.trim(),
+        preferences: document.getElementById("pfPreferences").value.trim(),
+        photoUrl: document.getElementById("pfPhotoUrl").value.trim()
+      };
+
+      if (editId) {
+        const idx = state.profiles.findIndex(p => p.id === editId);
+        if (idx !== -1) state.profiles[idx] = record;
+        notify("प्रोफ़ाइल सफलतापूर्वक अपडेट हो गई।", "success");
+      } else {
+        state.profiles.unshift(record);
+        notify("नई प्रोफ़ाइल सफलतापूर्वक जुड़ गई।", "success");
+      }
+
+      saveState();
+      cancelEditProfile();
+      renderProfiles();
+    }
+
+    function startEditProfile(profileId) {
+      const p = state.profiles.find(item => item.id === profileId);
+      if (!p) return;
+      switchWorkspaceTab("admin");
+      document.getElementById("editProfileId").value = p.id;
+      document.getElementById("profileFormTitle").textContent = `प्रोफ़ाइल संपादित करें (${p.code})`;
+      document.getElementById("btnCancelEditProfile").classList.remove("hidden");
+
+      document.getElementById("pfCode").value = p.code || "";
+      document.getElementById("pfGender").value = p.gender || "वर";
+      document.getElementById("pfFullName").value = p.fullName || "";
+      document.getElementById("pfAge").value = p.age || "";
+      document.getElementById("pfSect").value = p.sect || "दिगंबर";
+      document.getElementById("pfSubCaste").value = p.subCaste || "";
+      document.getElementById("pfSelfGotra").value = p.selfGotra || "";
+      document.getElementById("pfMaternalGotra").value = p.maternalGotra || "";
+      document.getElementById("pfHeight").value = p.height || "";
+      document.getElementById("pfMarital").value = p.maritalStatus || "अविवाहित";
+      document.getElementById("pfManglik").value = p.manglik || "नहीं";
+      document.getElementById("pfCity").value = p.city || "";
+      document.getElementById("pfEducation").value = p.education || "";
+      document.getElementById("pfProfession").value = p.profession || "";
+      document.getElementById("pfIncome").value = p.income || "";
+      document.getElementById("pfPhone").value = p.phone || "";
+      document.getElementById("pfDob").value = p.dob || "";
+      document.getElementById("pfBirthDetails").value = p.birthDetails || "";
+      document.getElementById("pfFamily").value = p.family || "";
+      document.getElementById("pfPhotoUrl").value = p.photoUrl || "";
+      document.getElementById("pfPreferences").value = p.preferences || "";
+
+      document.getElementById("profileForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelEditProfile() {
+      document.getElementById("editProfileId").value = "";
+      document.getElementById("profileFormTitle").textContent = "नई प्रोफ़ाइल जोड़ें";
+      document.getElementById("btnCancelEditProfile").classList.add("hidden");
+      document.getElementById("profileForm").reset();
+      document.getElementById("pfPhotoUrl").value = "";
+    }
+
+    function deleteProfile(profileId) {
+      if (currentSession?.role !== "admin") return;
+      state.profiles = state.profiles.filter(p => p.id !== profileId);
+      selectedProfileIds.delete(profileId);
+      saveState();
+      renderProfiles();
+      notify("प्रोफ़ाइल हटा दी गई है।", "info");
+    }
+
+    // CSV Parser supporting quoted fields and Hindi/English headers
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let val = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            val += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            val += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(val);
+            val = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(val);
+            rows.push(row);
+            row = [];
+            val = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(val);
+            rows.push(row);
+            row = [];
+            val = "";
+          } else {
+            val += ch;
+          }
+        }
+      }
+      if (val.length > 0 || row.length > 0) {
+        row.push(val);
+        rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => String(h || "").trim());
+      return rows.slice(1)
+        .filter(cells => cells.some(c => String(c || "").trim() !== ""))
+        .map((cells, idx) => {
+          const rawObj = {};
+          headers.forEach((h, cIdx) => {
+            rawObj[h] = String(cells[cIdx] ?? "").trim();
+          });
+          return normalizeRawProfileRecord(rawObj, idx + 1);
+        });
+    }
+
+    function normalizeRawProfileRecord(obj = {}, rowIndex = 1) {
+      const pick = (...keys) => {
+        for (const k of keys) {
+          if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") {
+            return String(obj[k]).trim();
+          }
+          const foundKey = Object.keys(obj).find(
+            existing => existing.trim().toLowerCase() === String(k).trim().toLowerCase()
+          );
+          if (foundKey && obj[foundKey] !== undefined && obj[foundKey] !== null && String(obj[foundKey]).trim() !== "") {
+            return String(obj[foundKey]).trim();
+          }
+        }
+        return "";
+      };
+
+      const rawGender = pick("gender", "लिंग", "प्रकार", "प्रोफाइल किसके लिए है? (gender)", "प्रोफाइल किसके लिए है?").toLowerCase();
+      const gender = (
+        rawGender.includes("वधू") ||
+        rawGender.includes("लड़की") ||
+        rawGender.includes("लडकी") ||
+        rawGender.includes("bride") ||
+        rawGender.includes("female") ||
+        rawGender === "f"
+      ) ? "वधू" : "वर";
+
+      const code = pick("code", "profile code", "profile_code", "कोड", "id") || ((gender === "वर" ? "JMB-M-" : "JMB-F-") + (100 + rowIndex));
+      const fullName = pick("fullname", "full_name", "full name", "नाम", "पूरा नाम", "पूरा नाम (full name)") || `प्रोफाइल ${code}`;
+
+      let age = parseInt(pick("age", "उम्र", "आयु"), 10);
+      const dob = pick("dob", "जन्म तिथि", "जन्मतिथि", "जन्म तिथि (date of birth)");
+      if ((!Number.isFinite(age) || age <= 0) && dob) {
+        const parsedDob = new Date(dob);
+        if (!Number.isNaN(parsedDob.getTime())) {
+          const diff = Math.floor((Date.now() - parsedDob.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+          if (diff >= 18 && diff <= 75) age = diff;
+        }
+      }
+      if (!Number.isFinite(age) || age <= 0) age = gender === "वर" ? 28 : 26;
+
+      return {
+        id: "prof_" + Date.now() + "_" + rowIndex + "_" + Math.random().toString(36).slice(2, 6),
+        code,
+        gender,
+        fullName,
+        age,
+        sect: pick("sect", "पंथ", "पंथ / समुदाय", "पंथ / समुदाय (sect)") || "दिगंबर",
+        subCaste: pick("subcaste", "sub_caste", "sub-caste", "उपजाति", "उपजाति (sub-caste)") || "जैन",
+        selfGotra: pick("selfgotra", "self_gotra", "self gotra", "गोत्र", "स्वयं गोत्र", "स्वयं का गोत्र", "स्वयं का गोत्र (self gotra)") || "उल्लिखित नहीं",
+        maternalGotra: pick("maternalgotra", "maternal_gotra", "maternal gotra", "ननिहाल", "ननिहाल गोत्र", "माता का गोत्र", "ननिहाल / माता का गोत्र (maternal gotra)") || "उल्लिखित नहीं",
+        height: pick("height", "ऊँचाई", "ऊँचाई (height)") || "5'6\"",
+        maritalStatus: pick("maritalstatus", "marital_status", "marital status", "वैवाहिक स्थिति", "वैवाहिक स्थिति (marital status)") || "अविवाहित",
+        manglik: pick("manglik", "मांगलिक", "मांगलिक स्थिति", "मांगलिक स्थिति (manglik status)") || "नहीं",
+        city: pick("city", "currentcity", "current_city", "current city", "शहर", "वर्तमान निवास शहर", "वर्तमान निवास शहर (current city)") || "ललितपुर",
+        education: pick("education", "शिक्षा", "उच्चतम शिक्षा", "उच्चतम शिक्षा (highest education)") || "स्नातक",
+        profession: pick("profession", "कार्य", "व्यवसाय", "वर्तमान कार्य / व्यवसाय", "वर्तमान कार्य / व्यवसाय (profession)") || "व्यापार / सेवा",
+        income: pick("income", "आय", "वार्षिक आय", "वार्षिक आय / पैकेज", "वार्षिक आय / पैकेज (annual income)") || "",
+        phone: pick("phone", "contact", "मोबाइल", "संपर्क", "संपर्क मोबाइल नंबर / whatsapp नंबर", "संपर्क मोबाइल नंबर / whatsapp नंबर (contact number)") || state.settings.whatsappNumber,
+        dob,
+        birthDetails: pick("birthdetails", "birth_details", "जन्म स्थान", "जन्म स्थान (birth place)", "जन्म समय") || "",
+        family: pick("family", "father details", "father_details", "पिता का नाम एवं व्यवसाय", "पिता का नाम एवं व्यवसाय (father's details)") || "",
+        preferences: pick("preferences", "अपेक्षाएं", "जीवनसाथी एवं परिवार से अपेक्षाएं", "जीवनसाथी एवं परिवार से अपेक्षाएं (partner preferences)") || "",
+        photoUrl: pick("photourl", "photo_url", "photo url", "फोटो", "फोटो लिंक", "फोटो लिंक (drive link - वैकल्पिक)") || ""
+      };
+    }
+
+    function parseAppsScriptJsonPayload(payloadText) {
+      const parsed = JSON.parse(payloadText);
+      const list = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.profiles)
+          ? parsed.profiles
+          : Array.isArray(parsed?.data)
+            ? parsed.data
+            : Array.isArray(parsed?.rows)
+              ? parsed.rows
+              : [];
+
+      return list
+        .filter(item => item && typeof item === "object")
+        .map((item, idx) => normalizeRawProfileRecord(item, idx + 1));
+    }
+
+    function isAppsScriptWebAppUrl(url) {
+      return /https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/i.test(String(url || "").trim());
+    }
+
+    function applyImportedProfiles(records, mode = "merge", sourceLabel = "CSV") {
+      if (!Array.isArray(records) || !records.length) {
+        notify("कोई मान्य प्रोफ़ाइल डेटा नहीं मिला।", "warn");
+        return;
+      }
+      if (mode === "replace") {
+        state.profiles = records;
+      } else {
+        const byCode = new Map(state.profiles.map(p => [String(p.code).toLowerCase(), p]));
+        records.forEach(rec => {
+          const key = String(rec.code).toLowerCase();
+          if (byCode.has(key)) {
+            const existing = byCode.get(key);
+            byCode.set(key, { ...existing, ...rec, id: existing.id });
+          } else {
+            byCode.set(key, rec);
+          }
+        });
+        state.profiles = Array.from(byCode.values());
+      }
+      saveState();
+      renderProfiles();
+      notify(`${records.length} प्रोफ़ाइल (${sourceLabel}) सफलतापूर्वक लोड हुईं।`, "success");
+    }
+
+    function handleCsvFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const records = parseCSV(String(reader.result || ""));
+        const mode = document.getElementById("importModeSelect")?.value || "merge";
+        applyImportedProfiles(records, mode, file.name);
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    function downloadSampleCsv() {
+      const sample = [
+        "code,gender,fullName,age,sect,subCaste,selfGotra,maternalGotra,height,maritalStatus,manglik,city,education,profession,income,phone,preferences",
+        'JMB-M-105,वर,प्रतीक जैन,28,दिगंबर,खंडेलवाल,पाटनी,बाकलीवाल,5\'9",अविवाहित,नहीं,ललितपुर,B.Com,व्यापार,10 LPA,9800000105,"सुशिक्षित व पारिवारिक जीवनसाथी"',
+        'JMB-F-106,वधू,रिचा जैन,25,श्वेतांबर,ओसवाल,कोठारी,भंडारी,5\'4",अविवाहित,नहीं,झांसी,M.A.,शिक्षिका,6 LPA,9800000106,"संस्कारवान व मिलनसार वर"'
+      ].join("\n");
+      triggerDownload(sample, "jain-marriage-bureau-sample.csv", "text/csv;charset=utf-8;");
+      notify("सैंपल CSV फ़ाइल डाउनलोड हो गई है।", "success");
+    }
+
+    function exportProfilesCsv() {
+      const headers = [
+        "code", "gender", "fullName", "age", "sect", "subCaste", "selfGotra",
+        "maternalGotra", "height", "maritalStatus", "manglik", "city",
+        "education", "profession", "income", "phone", "preferences"
+      ];
+      const escapeCsvCell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [
+        headers.join(","),
+        ...state.profiles.map(p => headers.map(h => escapeCsvCell(p[h])).join(","))
+      ];
+      triggerDownload(lines.join("\n"), "jain-marriage-bureau-profiles.csv", "text/csv;charset=utf-8;");
+      notify("वर्तमान प्रोफ़ाइल डेटा CSV में एक्सपोर्ट हो गया है।", "success");
+    }
+
+    async function syncFromGoogleSheet(urlOverride = null, silent = false) {
+      const rawUrl = (urlOverride !== null ? urlOverride : document.getElementById("sheetUrlInput").value).trim();
+      if (!rawUrl) {
+        if (!silent) notify("कृपया पहले Google Sheet (.csv) या Google Apps Script Web App (/exec) URL दर्ज करें।", "warn");
+        return;
+      }
+
+      let fetchUrl = rawUrl;
+      const isScriptUrl = isAppsScriptWebAppUrl(rawUrl);
+
+      if (!isScriptUrl) {
+        const sheetIdMatch = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+        if (sheetIdMatch && !rawUrl.includes("output=csv") && !rawUrl.includes("/pub?")) {
+          fetchUrl = `https://docs.google.com/spreadsheets/d/${sheetIdMatch[1]}/export?format=csv`;
+        }
+      }
+
+      state.sheetUrl = rawUrl;
+      saveState();
+      updateSheetStatusBadge("सिंक जारी है...", "amber");
+
+      try {
+        const res = await fetch(fetchUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        const trimmed = text.trim();
+
+        const imported = (isScriptUrl || trimmed.startsWith("{") || trimmed.startsWith("["))
+          ? parseAppsScriptJsonPayload(trimmed)
+          : parseCSV(trimmed);
+
+        if (!imported.length) {
+          throw new Error("फ़ीड में कोई मान्य प्रोफ़ाइल नहीं मिली।");
+        }
+
+        const mode = document.getElementById("importModeSelect")?.value || "merge";
+        applyImportedProfiles(imported, mode, isScriptUrl ? "Apps Script JSON" : "Google Sheet");
+        updateSheetStatusBadge(
+          `सिंक सफल (${new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })})`,
+          "emerald"
+        );
+      } catch (err) {
+        console.error(err);
+        updateSheetStatusBadge("सिंक असफल", "rose");
+        if (!silent) {
+          notify(
+            "Google Sheet / Apps Script से डेटा नहीं आ सका। लिंक 'Anyone' / 'Publish to web' जांचें या CSV फ़ाइल अपलोड करें।",
+            "error"
+          );
+        }
+      }
+    }
+
+    function updateSheetStatusBadge(text, color) {
+      const badge = document.getElementById("sheetStatusBadge");
+      if (!badge) return;
+      const map = {
+        emerald: "bg-emerald-100 text-emerald-900",
+        amber: "bg-amber-100 text-amber-900",
+        rose: "bg-rose-100 text-rose-900"
+      };
+      badge.className = `text-xs font-semibold px-2.5 py-1 rounded-full ${map[color] || "bg-slate-100 text-slate-700"}`;
+      badge.textContent = text;
+    }
+
+    function handleAddMember(event) {
+      event.preventDefault();
+      if (currentSession?.role !== "admin") return;
+
+      const id = document.getElementById("memIdInput").value.trim();
+      const password = document.getElementById("memPassInput").value;
+      const name = document.getElementById("memNameInput").value.trim();
+      const validUntil = document.getElementById("memValidInput").value;
+
+      if (!id || !password || !name) return;
+
+      const existingIdx = state.members.findIndex(m => m.id.toLowerCase() === id.toLowerCase());
+      const memberRecord = { id, password, name, validUntil, active: true };
+
+      if (existingIdx !== -1) {
+        state.members[existingIdx] = memberRecord;
+        notify("सदस्य विवरण अपडेट हो गया।", "success");
+      } else {
+        state.members.push(memberRecord);
+        notify("नया सदस्य खाता जुड़ गया।", "success");
+      }
+
+      saveState();
+      document.getElementById("memberForm").reset();
+      renderMembersTable();
+    }
+
+    function toggleMemberActive(memberId) {
+      if (currentSession?.role !== "admin") return;
+      const m = state.members.find(item => item.id === memberId);
+      if (!m) return;
+      m.active = !m.active;
+      saveState();
+      renderMembersTable();
+    }
+
+    function deleteMember(memberId) {
+      if (currentSession?.role !== "admin") return;
+      state.members = state.members.filter(item => item.id !== memberId);
+      saveState();
+      renderMembersTable();
+      notify("सदस्य खाता हटा दिया गया।", "info");
+    }
+
+    function renderMembersTable() {
+      const container = document.getElementById("membersTableContainer");
+      if (!container) return;
+
+      container.innerHTML = `
+        <table class="min-w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-600 bg-slate-50">
+              <th class="py-2.5 px-3">Member ID</th>
+              <th class="py-2.5 px-3">Password</th>
+              <th class="py-2.5 px-3">नाम</th>
+              <th class="py-2.5 px-3">वैधता</th>
+              <th class="py-2.5 px-3">स्थिति</th>
+              <th class="py-2.5 px-3 text-right">कार्रवाई</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${state.members.map(m => `
+              <tr>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(m.id)}</td>
+                <td class="py-2.5 px-3 font-mono text-slate-700">${escapeHtml(m.password)}</td>
+                <td class="py-2.5 px-3">${escapeHtml(m.name)}</td>
+                <td class="py-2.5 px-3">${escapeHtml(m.validUntil || "-")}</td>
+                <td class="py-2.5 px-3">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${m.active ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"}">
+                    ${m.active ? "सक्रिय" : "निष्क्रिय"}
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 text-right space-x-1.5">
+                  <button type="button" onclick="toggleMemberActive('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold cursor-pointer">
+                    ${m.active ? "रोकें" : "सक्रिय करें"}
+                  </button>
+                  <button type="button" onclick="deleteMember('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer">
+                    हटाएं
+                  </button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function populateSettingsForm() {
+      document.getElementById("setBureauName").value = state.settings.bureauName || "";
+      document.getElementById("setAddress").value = state.settings.address || "";
+      document.getElementById("setPhone").value = state.settings.whatsappNumber || "";
+      document.getElementById("setAdminPass").value = state.settings.adminPassword || "";
+    }
+
+    function handleSaveSettings(event) {
+      event.preventDefault();
+      if (currentSession?.role !== "admin") return;
+
+      state.settings.bureauName = document.getElementById("setBureauName").value.trim() || DEFAULT_SETTINGS.bureauName;
+      state.settings.address = document.getElementById("setAddress").value.trim() || DEFAULT_SETTINGS.address;
+      state.settings.whatsappNumber = document.getElementById("setPhone").value.trim() || DEFAULT_SETTINGS.whatsappNumber;
+      state.settings.adminPassword = document.getElementById("setAdminPass").value || DEFAULT_SETTINGS.adminPassword;
+
+      saveState();
+      applyBranding();
+      notify("ब्यूरो सेटिंग्स सफलतापूर्वक सेव हो गईं।", "success");
+    }
+
+    function downloadJsonBackup() {
+      const payload = JSON.stringify(state, null, 2);
+      triggerDownload(payload, "jain-marriage-bureau-backup.json", "application/json");
+      notify("JSON बैकअप फ़ाइल डाउनलोड हो गई है।", "success");
+    }
+
+    function handleJsonRestore(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (!parsed || !Array.isArray(parsed.profiles)) {
+            throw new Error("अमान्य बैकअप फ़ाइल");
+          }
+          state = {
+            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) },
+            members: Array.isArray(parsed.members) ? parsed.members : DEFAULT_MEMBERS.map(m => ({ ...m })),
+            profiles: parsed.profiles,
+            interests: Array.isArray(parsed.interests) ? parsed.interests : [],
+            sheetUrl: typeof parsed.sheetUrl === "string" ? parsed.sheetUrl : ""
+          };
+          saveState();
+          applyBranding();
+          renderProfiles();
+          renderInterests();
+          renderMembersTable();
+          populateSettingsForm();
+          notify("JSON बैकअप सफलतापूर्वक रीस्टोर हो गया।", "success");
+        } catch (err) {
+          console.error(err);
+          notify("बैकअप फ़ाइल रीस्टोर नहीं हो सकी।", "error");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    function resetDemoData() {
+      if (currentSession?.role !== "admin") return;
+      state = createDefaultState();
+      selectedProfileIds.clear();
+      saveState();
+      applyBranding();
+      renderProfiles();
+      renderInterests();
+      renderMembersTable();
+      populateSettingsForm();
+      notify("डेमो डेटा रीसेट कर दिया गया है।", "info");
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyBranding();
+      setLoginRoleTab("member");
+    });
+  </script>
+</body>
+</html>
